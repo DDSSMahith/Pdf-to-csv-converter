@@ -1,0 +1,174 @@
+{
+  "name": "amt",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "File_name_",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7abc0d1f-1823-4266-a87a-140e31c30799",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "formTitle": "PDF",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "File name?",
+              "fieldType": "file",
+              "multipleFiles": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5f382f06-6855-4673-bca3-99f3263c005e",
+      "name": "On form submission",
+      "webhookId": "06a9536a-21f7-47d7-9b18-e53736f43f43"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert data-structuring AI. Convert the following unstructured PDF text into a fully structured JSON array.\n\nIMPORTANT RULES:\n\nCapture 100% of the content from the input text. Do NOT skip anything.\n\nPreserve the exact wording wherever possible. Do NOT paraphrase unless needed to form a clean Key or Value.\n\nSplit the data into multiple rows, not one big row.\n\nEach row must contain exactly these fields:\n\n\"Key\"\n\n\"Value\"\n\n\"Comments\"\n\nKEY RULES:\n• \"Key\" = the label or field name (e.g., \"Date of Birth\", \"Blood Group\", \"High School Score\").\n• \"Value\" = the extracted data for that key.\n• \"Comments\" = contextual notes from nearby paragraph text (keep original wording).\n\nCONTEXT RULES:\n• Comments must come from the PDF text only.\n• Do NOT summarize. Do NOT remove details.\n• Multi-line values must remain multi-line.\n\nCOVER EVERYTHING:\n• Personal details\n• Education\n• Work experience\n• Skills\n• Certifications\n• Dates, ranks, salaries, percentages, scores — EVERYTHING must be represented as rows.\n\nOUTPUT FORMAT:\nReturn ONLY a valid JSON array.\n\nVERY IMPORTANT:\nReturn ONLY the raw JSON array.\nDo NOT use ```json or any code block formatting.\nDo NOT add “Here is the JSON”.\nDo NOT wrap in quotes.\nOutput ONLY this format:\n\n[\n{\"Key\": \"...\", \"Value\": \"...\", \"Comments\": \"...\"},\n...\n]\n\nNOW PROCESS THIS TEXT:\n{{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        464,
+        0
+      ],
+      "id": "09889831-cac4-4a24-b2af-86e7557367a8",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "tngtech/deepseek-r1t2-chimera:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        464,
+        144
+      ],
+      "id": "e09eb770-2c34-4fbc-bbf8-5f24e746e676",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "qKdxXyB93IncuClN",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = items[0].json.text;\n\n// parse the JSON text string\nconst parsed = JSON.parse(raw);\n\n// convert it into n8n items\nreturn parsed.map(row => ({ json: row }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        0
+      ],
+      "id": "59f1a067-ba63-4d8a-840a-a1f9bf076812",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "86e70183-7e5b-43a6-92d7-a101f329593c",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2538c8f8-b1fb-4093-8404-5b21c6c6aa02",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a80039677032bc10cb2af0462f7a288fe799c2c86e696375b86b4404fc65f3c2"
+  },
+  "id": "lfI1CcUKmimaYiDK",
+  "tags": []
+}

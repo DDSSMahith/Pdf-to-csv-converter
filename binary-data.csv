@@ -1,0 +1,41 @@
+﻿Key,Value,Comments
+Full Name,Vijay Kumar,
+Date of Birth,"March 15, 1989","formatted as 1989-03-15 in ISO format for easy parsing, while his age serves as a key demographic marker"
+Birthdate (ISO),1989-03-15,formatted in ISO standard for documentation purposes
+Age as of 2024,35 years,key demographic marker for analytical purposes
+Birthplace,"Jaipur, Rajasthan","Born and raised in the Pink City of India, provides valuable regional profiling context"
+Blood Group,O+,noted for emergency contact purposes
+Citizenship,Indian,important for understanding work authorization and visa requirements
+First Employment Start Date,"July 1, 2012","joined first company as Junior Developer with annual salary of 350,000 INR"
+First Job Title,Junior Developer,initial position marking career commencement
+Starting Annual Salary,"350,000 INR",initial compensation at career start
+Current Position,Senior Data Engineer,"role at Resse Analytics beginning June 15, 2021"
+Current Company Start Date,"June 15, 2021",commencement date at Resse Analytics
+Current Annual Salary,"2,800,000 INR",peak earning representing eight-fold career increase
+Previous Employer,LakeCorp Solutions,"worked from February 1, 2018 to 2021"
+LakeCorp Start Date,"February 1, 2018",employment commencement at LakeCorp Solutions
+LakeCorp Position,Data Analyst,initial role with promotion earned in 2019
+Promotion Year,2019,career progression milestone at LakeCorp Solutions
+Salary Progression,Eight-fold increase over twelve-year career,"from starting 350,000 INR to current 2,800,000 INR"
+High School,"St. Xavier's School, Jaipur",completed 12th standard in 2007
+High School Graduation Year,2007,
+12th Standard Score,92.5%,outstanding overall score in board examinations
+High School Core Subjects,"Mathematics, Physics, Chemistry, Computer Science",demonstrating early aptitude for technical disciplines
+Undergraduate Degree,B.Tech in Computer Science,completed at IIT Delhi with honors
+Undergraduate Institution,IIT Delhi,prestigious institution for technical education
+B.Tech Graduation Year,2011,
+B.Tech CGPA,8.7,"on 10-point scale, ranking 15th among 120 students"
+Postgraduate Degree,M.Tech in Data Science,earned at IIT Bombay
+Postgraduate Institution,IIT Bombay,
+M.Tech Graduation Year,2013,
+M.Tech CGPA,9.2,exceptional academic achievement
+Thesis Project Score,95 out of 100,final year thesis evaluation score
+AWS Solutions Architect Certification Score,920 out of 1000,passed in 2019
+Azure Data Engineer Certification Score,875 points,obtained in 2020
+Project Management Professional Certification,Above Target,rating from PMI obtained in 2021
+SAFe Agilist Certification Score,98%,outstanding score achieved
+SQL Expertise,10 out of 10,daily usage since 2012
+Python Proficiency,9 out of 10,seven years of practical experience
+Machine Learning Capabilities,8 out of 10,five years of hands-on implementation
+Cloud Platform Expertise,9 out of 10,AWS and Azure certifications with four years experience
+Data Visualization Skills,8 out of 10,Power BI and Tableau proficiency establishing expert status
